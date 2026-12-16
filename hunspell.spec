@@ -6,7 +6,7 @@
 
 Summary:	Spell checker and morphological analyzer library
 Name:		hunspell
-Version:	1.7.5
+Version:	1.7.6
 Release:	1
 License:	GPLv2+
 Group:		System/Internationalization

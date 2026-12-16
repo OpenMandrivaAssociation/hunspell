@@ -1,39 +1,15 @@
---- hunspell.cxx.orig	2026-09-28 16:38:12.265714272 +0200
-+++ hunspell-1.7.4/src/tools/hunspell.cxx	2026-09-28 16:38:12.280968289 +0200
-@@ -114,6 +114,7 @@
- #include <sys/stat.h>
- #include <dirent.h>
- #include <unistd.h>
-+#include <stdint.h>
- #include "../parsers/textparser.hxx"
- #include "../parsers/htmlparser.hxx"
- #include "../parsers/latexparser.hxx"
-@@ -122,6 +123,12 @@
- #include "../parsers/xmlparser.hxx"
- #include "../parsers/odfparser.hxx"
- 
-+#if UINTPTR_MAX <= 0xffffffff
-+#define USRLIB "/usr/lib"
-+#else
-+#define USRLIB "/usr/lib64"
-+#endif
-+
- #define LIBDIR                \
-   DATADIR "/hunspell:"        \
-   DATADIR "/myspell:"         \
-@@ -129,6 +136,7 @@
+diff -ruN a/src/tools/hunspell.cxx b/src/tools/hunspell.cxx
+--- a/src/tools/hunspell.cxx	2026-10-26 17:29:20.000000000 +0100
++++ b/src/tools/hunspell.cxx	2026-12-16 23:46:40.032531399 +0100
+@@ -117,7 +117,10 @@
+   HUNSPELL_DATADIR "/myspell/dicts:"   \
    "/usr/share/hunspell:"      \
    "/usr/share/myspell:"       \
-   "/usr/share/myspell/dicts:" \
-+  "/usr/share/dict/ooo:"      \
-   "/Library/Spelling"
- #define USEROOODIR {                       \
-   ".openoffice.org/3/user/wordbook",       \
-@@ -137,6 +145,7 @@
-   ".config/libreoffice/4/user/wordbook",   \
-   "Library/Spelling" }
- #define OOODIR                                       \
-+  USRLIB "/libreoffice/share/wordbook:"              \
-   "/opt/openoffice.org/basis3.0/share/dict/ooo:"     \
-   "/usr/lib/openoffice.org/basis3.0/share/dict/ooo:" \
-   "/opt/openoffice.org2.4/share/dict/ooo:"           \
+-  "/usr/share/myspell/dicts"
++  "/usr/share/myspell/dicts:" \
++  "/usr/share/dict/ooo:" \
++  "/usr/lib/libreoffice/share/wordbook:" \
++  "/usr/lib64/libreoffice/share/wordbook"
+ #define HOME getenv("HOME")
+ #define LODIR                                       \
+   "/opt/libreoffice/share/extensions:"              \
