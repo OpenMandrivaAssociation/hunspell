@@ -84,7 +84,7 @@ done
 %find_lang %{name} --all-name --with-man
 
 %files -f %{name}.lang
-%doc AUTHORS NEWS README
+%doc AUTHORS NEWS README.md
 %{_bindir}/%{name}
 #{_datadir}/*
 %{_mandir}/man1/*.1*
