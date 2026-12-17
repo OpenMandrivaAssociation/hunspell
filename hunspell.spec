@@ -68,6 +68,11 @@ autoreconf -fiv
 	--with-experimental \
 	--disable-rpath
 
+# The GitHub archive does not ship the compiled catalogs.
+for po in po/*.po; do
+	msgfmt -o "${po%.po}.gmo" "$po"
+done
+
 %make_build
 
 # (tpg) disable checks as they falls
